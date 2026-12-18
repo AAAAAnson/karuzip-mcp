@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.AAAAAnson/karuzip-mcp",
+  "title": "Karuzip MCP Server",
+  "description": "Local Windows stdio MCP server for safe archive, image, and PDF automation with 2-step confirm.",
+  "version": "3.3.2",
+  "websiteUrl": "https://karuzip.com/",
+  "repository": {
+    "url": "https://github.com/AAAAAnson/karuzip-mcp",
+    "source": "github"
+  },
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "platform": "windows-x64",
+      "transport": "stdio",
+      "command": "karuzip-mcp",
+      "protocolVersions": [
+        "2025-06-18",
+        "2024-11-05"
+      ],
+      "distribution": {
+        "microsoftStore": {
+          "productId": "9N9KD93CM84T",
+          "url": "https://apps.microsoft.com/detail/9N9KD93CM84T",
+          "executionAlias": "karuzip-mcp.exe"
+        },
+        "nsisInstaller": {
+          "releaseUrl": "https://github.com/AAAAAnson/karuzip/releases/tag/v3.3.2",
+          "asset": "Karuzip_3.3.2_x64-setup.exe",
+          "sha256": "d4de1578e64924567f75f80aafa530a6d2361f986f1b9fea38e423f6555132f8"
+        }
+      },
+      "toolsCount": {
+        "withoutRoots": 6,
+        "withRoots": 21
+      }
+    }
+  }
+}

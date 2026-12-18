@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "karuzip": {
+      "type": "stdio",
+      "command": "karuzip-mcp",
+      "args": [
+        "--locale",
+        "en",
+        "--allow-root",
+        "${workspaceFolder}"
+      ]
+    }
+  }
+}

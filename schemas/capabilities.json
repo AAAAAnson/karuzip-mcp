@@ -1,0 +1,206 @@
+{
+  "manifest_version": "1.0.0",
+  "karuzip_version": "3.3.2",
+  "server": {
+    "name": "karuzip-mcp",
+    "transport": "stdio",
+    "network_ports": 0,
+    "protocol_versions": [
+      "2025-06-18",
+      "2024-11-05"
+    ],
+    "default_protocol_version": "2025-06-18",
+    "capabilities": {
+      "tools": {}
+    },
+    "consumes_client_roots": true,
+    "max_frame_bytes": 1048576,
+    "list_byte_budget": 512000,
+    "default_max_entries": 2000,
+    "cli_flags": [
+      "--allow-root <dir>",
+      "--locale <tag>",
+      "--version",
+      "--list-tools"
+    ]
+  },
+  "security": {
+    "write_tools_require_roots": true,
+    "write_tools_require_os_csprng": true,
+    "two_step_confirmation": {
+      "algorithm": "HMAC-SHA256",
+      "key_scope": "per-process ephemeral 256-bit OS random key",
+      "ttl_ms": 600000,
+      "max_issued_tokens": 256,
+      "single_use": true,
+      "bound_to": [
+        "tool_name",
+        "canonical_arguments_without_confirm_token",
+        "canonical_sorted_roots_snapshot",
+        "read_observation_digest",
+        "issuance_generation"
+      ],
+      "invalid_token_error_code": "mcp.confirm_token_invalid"
+    },
+    "plaintext_password_forbidden": true,
+    "password_alias": {
+      "pattern": "^[a-z][a-z0-9_]{0,31}$",
+      "windows_credential_target_prefix": "Karuzip/secret/"
+    },
+    "conflict_policy_values": [
+      "overwrite",
+      "skip",
+      "rename-new"
+    ],
+    "conflict_policy_ask_forbidden": true
+  },
+  "tools_summary": {
+    "total_with_roots": 21,
+    "without_roots": 6,
+    "with_roots_only": 15,
+    "without_roots_names": [
+      "karuzip_archive_inspect",
+      "karuzip_archive_list",
+      "karuzip_archive_test",
+      "karuzip_actions_describe",
+      "karuzip_receipt_get",
+      "karuzip_task_cancel"
+    ],
+    "with_roots_only_names": [
+      "karuzip_archive_extract",
+      "karuzip_archive_extract_selected",
+      "karuzip_archive_compress",
+      "karuzip_file_collect",
+      "karuzip_image_transform",
+      "karuzip_pdf_merge",
+      "karuzip_pdf_extract",
+      "karuzip_pdf_split",
+      "karuzip_pdf_reorder",
+      "karuzip_pdf_compress",
+      "karuzip_image_transform_batch",
+      "karuzip_pdf_merge_batch",
+      "karuzip_pdf_extract_batch",
+      "karuzip_pdf_split_batch",
+      "karuzip_pdf_reorder_batch"
+    ]
+  },
+  "cli_actions": {
+    "command": "karuzip-cli",
+    "count": 13,
+    "names": [
+      "archive.inspect",
+      "archive.list",
+      "archive.test",
+      "archive.extract",
+      "archive.extract_selected",
+      "archive.compress",
+      "file.collect",
+      "image.transform",
+      "pdf.merge",
+      "pdf.extract",
+      "pdf.split",
+      "pdf.reorder",
+      "pdf.compress"
+    ],
+    "utility_commands": [
+      "actions",
+      "receipt.get",
+      "repair-permissions"
+    ],
+    "global_options": [
+      "--help",
+      "--json",
+      "--delivery-json",
+      "--locale <tag>",
+      "--request-id <id>",
+      "--filename-encoding <auto|utf8|cp932|cp949|gbk|big5>",
+      "--password-stdin"
+    ]
+  },
+  "formats": {
+    "extract_registered": 320,
+    "extract_auto_tested": 230,
+    "extract_windows_verified": 12,
+    "creatable": [
+      "zip",
+      "7z",
+      "tar",
+      "gzip",
+      "bzip2",
+      "xz",
+      "cab",
+      "iso",
+      "wim"
+    ],
+    "rar_extract_only": true,
+    "filename_encodings": [
+      "auto",
+      "utf8",
+      "cp932",
+      "gbk",
+      "big5",
+      "cp949"
+    ],
+    "volume_sizes": [
+      "512k",
+      "10m",
+      "100m",
+      "512m",
+      "650m",
+      "700m",
+      "1g",
+      "2g"
+    ]
+  },
+  "limits": {
+    "image": {
+      "max_input_bytes": 33554432,
+      "max_output_bytes": 33554432,
+      "max_pixels": 16000000,
+      "max_dimension": 16384,
+      "formats": [
+        "png",
+        "jpeg",
+        "webp_lossless"
+      ]
+    },
+    "pdf": {
+      "max_documents": 32,
+      "max_document_bytes": 67108864,
+      "max_input_bytes": 134217728,
+      "max_output_bytes": 134217728,
+      "max_total_output_bytes": 268435456,
+      "max_outputs": 64,
+      "max_pages": 2000,
+      "compress_profiles": [
+        "structure",
+        "rgb_images"
+      ]
+    },
+    "batch": {
+      "max_files": 64,
+      "max_entry_bytes": 33554432,
+      "max_total_bytes": 268435456,
+      "max_depth": 32,
+      "mixed_sources_max_sources": 4,
+      "mixed_sources_max_files": 16,
+      "mixed_sources_max_names_bytes": 8192,
+      "mixed_sources_max_argument_bytes": 16384
+    }
+  },
+  "locales": [
+    "ja",
+    "en",
+    "ko",
+    "zh-CN",
+    "zh-TW",
+    "zh-HK"
+  ],
+  "distribution": {
+    "homepage": "https://karuzip.com/",
+    "github_releases": "https://github.com/AAAAAnson/karuzip/releases/tag/v3.3.2",
+    "microsoft_store_id": "9N9KD93CM84T",
+    "microsoft_store_url": "https://apps.microsoft.com/detail/9N9KD93CM84T",
+    "nsis_installer_sha256": "d4de1578e64924567f75f80aafa530a6d2361f986f1b9fea38e423f6555132f8"
+  }
+}

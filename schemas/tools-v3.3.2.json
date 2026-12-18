@@ -1,0 +1,1936 @@
+{
+  "schema_version": "karuzip-mcp-tools-v3.3.2",
+  "karuzip_version": "3.3.2",
+  "protocol": {
+    "transport": "stdio",
+    "initialize_versions": [
+      "2025-06-18",
+      "2024-11-05"
+    ],
+    "capabilities": {
+      "tools": {}
+    },
+    "consumes_roots": true
+  },
+  "counts": {
+    "without_roots": 6,
+    "with_roots": 21
+  },
+  "tools": [
+    {
+      "name": "karuzip_archive_inspect",
+      "category": "read",
+      "cli_action": "archive.inspect",
+      "registered_without_roots": true,
+      "two_phase_confirmation": false,
+      "description": "Reads archive metadata such as format, entry count, and encryption status (archive.inspect).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "archive"
+        ],
+        "properties": {
+          "archive": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filename_encoding": {
+            "enum": [
+              "auto",
+              "utf8",
+              "cp932",
+              "gbk",
+              "big5",
+              "cp949"
+            ],
+            "description": "Archive filename encoding (same closed vocabulary as CLI --filename-encoding)."
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$",
+            "description": "Secret credential alias stored in Windows Credential Manager (Karuzip/secret/<alias>). Plaintext passwords are not accepted."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_archive_list",
+      "category": "read",
+      "cli_action": "archive.list",
+      "registered_without_roots": true,
+      "two_phase_confirmation": false,
+      "description": "Lists entries inside an archive (archive.list). Defaults to up to 2000 entries.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "archive"
+        ],
+        "properties": {
+          "archive": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filename_encoding": {
+            "enum": [
+              "auto",
+              "utf8",
+              "cp932",
+              "gbk",
+              "big5",
+              "cp949"
+            ],
+            "description": "Archive filename encoding (same closed vocabulary as CLI --filename-encoding)."
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$",
+            "description": "Secret credential alias stored in Windows Credential Manager (Karuzip/secret/<alias>). Plaintext passwords are not accepted."
+          },
+          "max_entries": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 2000,
+            "description": "Maximum number of entries returned (default 2000). Excess entries set truncated:true."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_archive_test",
+      "category": "read",
+      "cli_action": "archive.test",
+      "registered_without_roots": true,
+      "two_phase_confirmation": false,
+      "description": "Tests archive integrity without writing extracted files (archive.test).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "archive"
+        ],
+        "properties": {
+          "archive": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filename_encoding": {
+            "enum": [
+              "auto",
+              "utf8",
+              "cp932",
+              "gbk",
+              "big5",
+              "cp949"
+            ],
+            "description": "Archive filename encoding (same closed vocabulary as CLI --filename-encoding)."
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$",
+            "description": "Secret credential alias stored in Windows Credential Manager (Karuzip/secret/<alias>). Plaintext passwords are not accepted."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_archive_extract",
+      "category": "write",
+      "cli_action": "archive.extract",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Extracts an archive (archive.extract). The first call returns a preview and confirmation token; only a second call with the token executes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "archive",
+          "destination",
+          "conflict_policy"
+        ],
+        "properties": {
+          "archive": {
+            "type": "string",
+            "minLength": 1
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1
+          },
+          "filename_encoding": {
+            "enum": [
+              "auto",
+              "utf8",
+              "cp932",
+              "gbk",
+              "big5",
+              "cp949"
+            ],
+            "description": "Archive filename encoding (same closed vocabulary as CLI --filename-encoding)."
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$",
+            "description": "Secret credential alias stored in Windows Credential Manager (Karuzip/secret/<alias>). Plaintext passwords are not accepted."
+          },
+          "conflict_policy": {
+            "enum": [
+              "overwrite",
+              "skip",
+              "rename-new"
+            ],
+            "description": "Policy when a destination file already exists (required; interactive ask is not accepted)."
+          },
+          "confirm_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single-use confirmation token from the preview. Valid only for a second call with the same request."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_archive_extract_selected",
+      "category": "write",
+      "cli_action": "archive.extract_selected",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Extracts selected entries from an archive (archive.extract_selected). The first call returns a preview and confirmation token; only a second call with the token executes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "archive",
+          "destination",
+          "entries",
+          "conflict_policy"
+        ],
+        "properties": {
+          "archive": {
+            "type": "string",
+            "minLength": 1
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "description": "Entry names to extract, using the original spelling returned by archive.list and / separators."
+          },
+          "filename_encoding": {
+            "enum": [
+              "auto",
+              "utf8",
+              "cp932",
+              "gbk",
+              "big5",
+              "cp949"
+            ],
+            "description": "Archive filename encoding (same closed vocabulary as CLI --filename-encoding)."
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$",
+            "description": "Secret credential alias stored in Windows Credential Manager (Karuzip/secret/<alias>). Plaintext passwords are not accepted."
+          },
+          "conflict_policy": {
+            "enum": [
+              "overwrite",
+              "skip",
+              "rename-new"
+            ],
+            "description": "Policy when a destination file already exists (required; interactive ask is not accepted)."
+          },
+          "confirm_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single-use confirmation token from the preview. Valid only for a second call with the same request."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_archive_compress",
+      "category": "write",
+      "cli_action": "archive.compress",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Compresses files or directories into a new archive (archive.compress). The first call returns a preview and confirmation token; only a second call with the token executes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "output",
+          "inputs",
+          "format"
+        ],
+        "properties": {
+          "output": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "filename_encoding": {
+            "enum": [
+              "auto",
+              "utf8",
+              "cp932",
+              "gbk",
+              "big5",
+              "cp949"
+            ],
+            "description": "Archive filename encoding (same closed vocabulary as CLI --filename-encoding)."
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$",
+            "description": "Secret credential alias stored in Windows Credential Manager (Karuzip/secret/<alias>). Plaintext passwords are not accepted."
+          },
+          "format": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "enum": [
+              "zip",
+              "7z",
+              "tar",
+              "gzip",
+              "bzip2",
+              "xz",
+              "cab",
+              "iso",
+              "wim"
+            ],
+            "pattern": "^[^/\\\\]+$",
+            "description": "Archive format to create (same as CLI --format; validated by the Runtime). RAR is extract-only."
+          },
+          "profile": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32,
+            "description": "Compression profile (same as CLI --profile)."
+          },
+          "solid": {
+            "type": "boolean",
+            "description": "Whether to use solid compression (same as CLI --solid)."
+          },
+          "volume_size": {
+            "enum": [
+              "512k",
+              "10m",
+              "100m",
+              "512m",
+              "650m",
+              "700m",
+              "1g",
+              "2g"
+            ],
+            "description": "Split volume size (8 fixed tiers; same as CLI --volume-size)."
+          },
+          "confirm_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single-use confirmation token from the preview. Valid only for a second call with the same request."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_file_collect",
+      "category": "read",
+      "cli_action": "file.collect",
+      "registered_without_roots": false,
+      "two_phase_confirmation": false,
+      "description": "Boundedly collects regular files within allowed roots (file.collect). Performs no writes.",
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inputs"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "output_ref"
+                  ],
+                  "properties": {
+                    "output_ref": {
+                      "type": "string",
+                      "pattern": "^sout-[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "recursive": {
+            "type": "boolean",
+            "default": false
+          },
+          "extensions": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "max_files": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024
+          },
+          "max_total_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1099511627776
+          },
+          "exclude_output_directories": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 32,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_image_transform",
+      "category": "write",
+      "cli_action": "image.transform",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Transforms a still image into a new file (image.transform). The first call previews input/output; only a second call with the confirmation token executes. Supports JPEG, PNG, and lossless WebP output.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input",
+          "output",
+          "options"
+        ],
+        "properties": {
+          "input": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "output_ref"
+                ],
+                "properties": {
+                  "output_ref": {
+                    "type": "string",
+                    "pattern": "^sout-[0-9a-f]{64}$"
+                  }
+                }
+              }
+            ]
+          },
+          "output": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "format"
+            ],
+            "properties": {
+              "format": {
+                "enum": [
+                  "png",
+                  "jpeg",
+                  "webp_lossless"
+                ]
+              },
+              "quality": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "min_quality": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              },
+              "max_width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              },
+              "max_height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 16384
+              },
+              "allow_upscale": {
+                "type": "boolean"
+              },
+              "rotate": {
+                "enum": [
+                  0,
+                  90,
+                  180,
+                  270
+                ]
+              },
+              "flip_horizontal": {
+                "type": "boolean"
+              },
+              "flip_vertical": {
+                "type": "boolean"
+              },
+              "background": {
+                "type": "string",
+                "pattern": "^#?[0-9a-fA-F]{6}$"
+              },
+              "color_profile": {
+                "enum": [
+                  "preserve",
+                  "remove"
+                ]
+              },
+              "max_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 33554432
+              },
+              "require_smaller": {
+                "type": "boolean"
+              }
+            }
+          },
+          "confirm_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single-use confirmation token from the preview. Valid only for a second call with the same request."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_pdf_merge",
+      "category": "write",
+      "cli_action": "pdf.merge",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Merges PDFs in input order into a new file. The first call previews inputs and output; only a second call with the confirmation token executes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inputs",
+          "outputs",
+          "options"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "output_ref"
+                  ],
+                  "properties": {
+                    "output_ref": {
+                      "type": "string",
+                      "pattern": "^sout-[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "max_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 134217728
+              },
+              "max_total_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 268435456
+              }
+            }
+          },
+          "confirm_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single-use confirmation token from the preview. Valid only for a second call with the same request."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_pdf_extract",
+      "category": "write",
+      "cli_action": "pdf.extract",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Extracts specified 1-based page ranges (e.g. 1-3,5) from a PDF into a new file. The first call previews; only a second call with the confirmation token executes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inputs",
+          "outputs",
+          "options"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "output_ref"
+                  ],
+                  "properties": {
+                    "output_ref": {
+                      "type": "string",
+                      "pattern": "^sout-[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ranges"
+            ],
+            "properties": {
+              "ranges": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "max_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 134217728
+              },
+              "max_total_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 268435456
+              }
+            }
+          },
+          "confirm_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single-use confirmation token from the preview. Valid only for a second call with the same request."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_pdf_split",
+      "category": "write",
+      "cli_action": "pdf.split",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Splits a PDF into explicit new files using groups (e.g. 1-3;4-6). The first call previews; only a second call with the confirmation token executes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inputs",
+          "outputs",
+          "options"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "output_ref"
+                  ],
+                  "properties": {
+                    "output_ref": {
+                      "type": "string",
+                      "pattern": "^sout-[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "groups"
+            ],
+            "properties": {
+              "groups": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "max_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 134217728
+              },
+              "max_total_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 268435456
+              }
+            }
+          },
+          "confirm_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single-use confirmation token from the preview. Valid only for a second call with the same request."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_pdf_reorder",
+      "category": "write",
+      "cli_action": "pdf.reorder",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Reorders PDF pages into a new file (e.g. pages: 3,1,2). The first call previews; only a second call with the confirmation token executes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inputs",
+          "outputs",
+          "options"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "output_ref"
+                  ],
+                  "properties": {
+                    "output_ref": {
+                      "type": "string",
+                      "pattern": "^sout-[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pages"
+            ],
+            "properties": {
+              "pages": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "max_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 134217728
+              },
+              "max_total_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 268435456
+              }
+            }
+          },
+          "confirm_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single-use confirmation token from the preview. Valid only for a second call with the same request."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_pdf_compress",
+      "category": "write",
+      "cli_action": "pdf.compress",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Compresses a PDF into a new file using structure cleanup (structure) or lossy RGB image downscaling/JPEG q75 max 1600px (rgb_images). Produces no output if not smaller. Encrypted, signed, or form PDFs are not supported. First call previews; second call with token executes.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "inputs",
+          "outputs",
+          "options"
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "output_ref"
+                  ],
+                  "properties": {
+                    "output_ref": {
+                      "type": "string",
+                      "pattern": "^sout-[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "type": "string",
+                "enum": [
+                  "structure",
+                  "rgb_images"
+                ]
+              },
+              "max_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 134217728
+              },
+              "max_total_output_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 268435456
+              }
+            }
+          },
+          "confirm_token": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Single-use confirmation token from the preview. Valid only for a second call with the same request."
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_image_transform_batch",
+      "category": "write_batch",
+      "cli_action": "image.transform",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Batch-converts images from local files (inputs), a single-volume ZIP32 archive (archive + entries), or ordered mixed sources (sources) into an existing folder. Up to 64 files / 256 MiB (mixed sources: up to 4 sources / 16 inputs). Requires two-step preview + confirm_token.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "output_directory",
+          "options"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "inputs"
+            ],
+            "not": {
+              "anyOf": [
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["max_entry_bytes"] },
+                { "required": ["max_depth"] },
+                { "required": ["filename_encoding"] },
+                { "required": ["password_alias"] }
+              ]
+            },
+            "allOf": [
+              { "not": { "required": ["sources"] } }
+            ]
+          },
+          {
+            "required": [
+              "archive",
+              "entries"
+            ],
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            },
+            "allOf": [
+              { "not": { "required": ["sources"] } }
+            ]
+          },
+          {
+            "required": [
+              "sources"
+            ],
+            "properties": {
+              "max_files": {
+                "maximum": 16
+              }
+            },
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "oneOf": [
+                { "type": "string", "minLength": 1 },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["output_ref"],
+                  "properties": {
+                    "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                  }
+                }
+              ]
+            }
+          },
+          "output_directory": { "type": "string", "minLength": 1 },
+          "recursive": { "type": "boolean", "default": false },
+          "extensions": {
+            "type": "array",
+            "maxItems": 64,
+            "items": { "type": "string", "minLength": 1, "maxLength": 64 }
+          },
+          "max_files": { "type": "integer", "minimum": 1, "maximum": 64 },
+          "max_total_bytes": { "type": "integer", "minimum": 1, "maximum": 268435456 },
+          "exclude_output_directories": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 31,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "archive": { "type": "string", "minLength": 1 },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "max_entry_bytes": { "type": "integer", "minimum": 1, "maximum": 33554432 },
+          "max_depth": { "type": "integer", "minimum": 1, "maximum": 32 },
+          "filename_encoding": {
+            "enum": ["auto", "utf8", "cp932", "gbk", "big5", "cp949"]
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "inputs"],
+                  "properties": {
+                    "kind": { "const": "files" },
+                    "inputs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": {
+                        "oneOf": [
+                          { "type": "string", "minLength": 1 },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["output_ref"],
+                            "properties": {
+                              "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "recursive": { "type": "boolean", "default": false },
+                    "extensions": {
+                      "type": "array",
+                      "maxItems": 64,
+                      "items": { "type": "string", "minLength": 1 }
+                    },
+                    "exclude_output_directories": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 31,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "archive", "entries"],
+                  "properties": {
+                    "kind": { "const": "archive" },
+                    "archive": { "type": "string", "minLength": 1 },
+                    "entries": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["format"],
+            "properties": {
+              "format": { "enum": ["png", "jpeg", "webp_lossless"] },
+              "quality": { "type": "integer", "minimum": 1, "maximum": 100 },
+              "min_quality": { "type": "integer", "minimum": 1, "maximum": 100 },
+              "width": { "type": "integer", "minimum": 1, "maximum": 16384 },
+              "height": { "type": "integer", "minimum": 1, "maximum": 16384 },
+              "max_width": { "type": "integer", "minimum": 1, "maximum": 16384 },
+              "max_height": { "type": "integer", "minimum": 1, "maximum": 16384 },
+              "allow_upscale": { "type": "boolean" },
+              "rotate": { "enum": [0, 90, 180, 270] },
+              "flip_horizontal": { "type": "boolean" },
+              "flip_vertical": { "type": "boolean" },
+              "background": { "type": "string", "pattern": "^#?[0-9a-fA-F]{6}$" },
+              "color_profile": { "enum": ["preserve", "remove"] },
+              "max_output_bytes": { "type": "integer", "minimum": 1, "maximum": 33554432 },
+              "require_smaller": { "type": "boolean" }
+            }
+          },
+          "confirm_token": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "name": "karuzip_pdf_merge_batch",
+      "category": "write_batch",
+      "cli_action": "pdf.merge",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Batch-merges PDFs from local files, a single-volume ZIP32 archive, or ordered mixed sources into a single merged output inside an existing folder. Up to 32 PDFs / 128 MiB input (mixed sources: up to 4 sources / 16 inputs). Requires two-step preview + confirm_token.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["output_directory", "options"],
+        "oneOf": [
+          {
+            "required": ["inputs"],
+            "not": {
+              "anyOf": [
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["max_entry_bytes"] },
+                { "required": ["max_depth"] },
+                { "required": ["filename_encoding"] },
+                { "required": ["password_alias"] }
+              ]
+            },
+            "allOf": [{ "not": { "required": ["sources"] } }]
+          },
+          {
+            "required": ["archive", "entries"],
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            },
+            "allOf": [{ "not": { "required": ["sources"] } }]
+          },
+          {
+            "required": ["sources"],
+            "properties": { "max_files": { "maximum": 16 } },
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "oneOf": [
+                { "type": "string", "minLength": 1 },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["output_ref"],
+                  "properties": {
+                    "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                  }
+                }
+              ]
+            }
+          },
+          "output_directory": { "type": "string", "minLength": 1 },
+          "recursive": { "type": "boolean", "default": false },
+          "max_files": { "type": "integer", "minimum": 1, "maximum": 64 },
+          "max_total_bytes": { "type": "integer", "minimum": 1, "maximum": 268435456 },
+          "exclude_output_directories": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 31,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "archive": { "type": "string", "minLength": 1 },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "max_entry_bytes": { "type": "integer", "minimum": 1, "maximum": 33554432 },
+          "max_depth": { "type": "integer", "minimum": 1, "maximum": 32 },
+          "filename_encoding": {
+            "enum": ["auto", "utf8", "cp932", "gbk", "big5", "cp949"]
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "inputs"],
+                  "properties": {
+                    "kind": { "const": "files" },
+                    "inputs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": {
+                        "oneOf": [
+                          { "type": "string", "minLength": 1 },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["output_ref"],
+                            "properties": {
+                              "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "recursive": { "type": "boolean", "default": false },
+                    "extensions": {
+                      "type": "array",
+                      "maxItems": 64,
+                      "items": { "type": "string", "minLength": 1 }
+                    },
+                    "exclude_output_directories": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 31,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "archive", "entries"],
+                  "properties": {
+                    "kind": { "const": "archive" },
+                    "archive": { "type": "string", "minLength": 1 },
+                    "entries": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "max_output_bytes": { "type": "integer", "minimum": 1, "maximum": 134217728 },
+              "max_total_output_bytes": { "type": "integer", "minimum": 1, "maximum": 268435456 }
+            }
+          },
+          "confirm_token": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "name": "karuzip_pdf_extract_batch",
+      "category": "write_batch",
+      "cli_action": "pdf.extract",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Batch-extracts specified page ranges from each PDF (local files, single-volume ZIP32 archive, or mixed sources) into an existing folder. Requires two-step preview + confirm_token.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["output_directory", "options"],
+        "oneOf": [
+          {
+            "required": ["inputs"],
+            "not": {
+              "anyOf": [
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["max_entry_bytes"] },
+                { "required": ["max_depth"] },
+                { "required": ["filename_encoding"] },
+                { "required": ["password_alias"] }
+              ]
+            },
+            "allOf": [{ "not": { "required": ["sources"] } }]
+          },
+          {
+            "required": ["archive", "entries"],
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            },
+            "allOf": [{ "not": { "required": ["sources"] } }]
+          },
+          {
+            "required": ["sources"],
+            "properties": { "max_files": { "maximum": 16 } },
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "oneOf": [
+                { "type": "string", "minLength": 1 },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["output_ref"],
+                  "properties": {
+                    "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                  }
+                }
+              ]
+            }
+          },
+          "output_directory": { "type": "string", "minLength": 1 },
+          "recursive": { "type": "boolean", "default": false },
+          "max_files": { "type": "integer", "minimum": 1, "maximum": 64 },
+          "max_total_bytes": { "type": "integer", "minimum": 1, "maximum": 268435456 },
+          "exclude_output_directories": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 31,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "archive": { "type": "string", "minLength": 1 },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "max_entry_bytes": { "type": "integer", "minimum": 1, "maximum": 33554432 },
+          "max_depth": { "type": "integer", "minimum": 1, "maximum": 32 },
+          "filename_encoding": {
+            "enum": ["auto", "utf8", "cp932", "gbk", "big5", "cp949"]
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "inputs"],
+                  "properties": {
+                    "kind": { "const": "files" },
+                    "inputs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": {
+                        "oneOf": [
+                          { "type": "string", "minLength": 1 },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["output_ref"],
+                            "properties": {
+                              "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "recursive": { "type": "boolean", "default": false },
+                    "extensions": {
+                      "type": "array",
+                      "maxItems": 64,
+                      "items": { "type": "string", "minLength": 1 }
+                    },
+                    "exclude_output_directories": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 31,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "archive", "entries"],
+                  "properties": {
+                    "kind": { "const": "archive" },
+                    "archive": { "type": "string", "minLength": 1 },
+                    "entries": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["ranges"],
+            "properties": {
+              "ranges": { "type": "string", "minLength": 1, "maxLength": 4096 },
+              "max_output_bytes": { "type": "integer", "minimum": 1, "maximum": 134217728 },
+              "max_total_output_bytes": { "type": "integer", "minimum": 1, "maximum": 268435456 }
+            }
+          },
+          "confirm_token": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "name": "karuzip_pdf_split_batch",
+      "category": "write_batch",
+      "cli_action": "pdf.split",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Batch-splits each PDF according to explicit page groups (e.g. 1-2;3) into an existing folder (local files, single-volume ZIP32 archive, or mixed sources). Requires two-step preview + confirm_token.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["output_directory", "options"],
+        "oneOf": [
+          {
+            "required": ["inputs"],
+            "not": {
+              "anyOf": [
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["max_entry_bytes"] },
+                { "required": ["max_depth"] },
+                { "required": ["filename_encoding"] },
+                { "required": ["password_alias"] }
+              ]
+            },
+            "allOf": [{ "not": { "required": ["sources"] } }]
+          },
+          {
+            "required": ["archive", "entries"],
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            },
+            "allOf": [{ "not": { "required": ["sources"] } }]
+          },
+          {
+            "required": ["sources"],
+            "properties": { "max_files": { "maximum": 16 } },
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "oneOf": [
+                { "type": "string", "minLength": 1 },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["output_ref"],
+                  "properties": {
+                    "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                  }
+                }
+              ]
+            }
+          },
+          "output_directory": { "type": "string", "minLength": 1 },
+          "recursive": { "type": "boolean", "default": false },
+          "max_files": { "type": "integer", "minimum": 1, "maximum": 64 },
+          "max_total_bytes": { "type": "integer", "minimum": 1, "maximum": 268435456 },
+          "exclude_output_directories": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 31,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "archive": { "type": "string", "minLength": 1 },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "max_entry_bytes": { "type": "integer", "minimum": 1, "maximum": 33554432 },
+          "max_depth": { "type": "integer", "minimum": 1, "maximum": 32 },
+          "filename_encoding": {
+            "enum": ["auto", "utf8", "cp932", "gbk", "big5", "cp949"]
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "inputs"],
+                  "properties": {
+                    "kind": { "const": "files" },
+                    "inputs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": {
+                        "oneOf": [
+                          { "type": "string", "minLength": 1 },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["output_ref"],
+                            "properties": {
+                              "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "recursive": { "type": "boolean", "default": false },
+                    "extensions": {
+                      "type": "array",
+                      "maxItems": 64,
+                      "items": { "type": "string", "minLength": 1 }
+                    },
+                    "exclude_output_directories": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 31,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "archive", "entries"],
+                  "properties": {
+                    "kind": { "const": "archive" },
+                    "archive": { "type": "string", "minLength": 1 },
+                    "entries": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["groups"],
+            "properties": {
+              "groups": { "type": "string", "minLength": 1, "maxLength": 4096 },
+              "max_output_bytes": { "type": "integer", "minimum": 1, "maximum": 134217728 },
+              "max_total_output_bytes": { "type": "integer", "minimum": 1, "maximum": 268435456 }
+            }
+          },
+          "confirm_token": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "name": "karuzip_pdf_reorder_batch",
+      "category": "write_batch",
+      "cli_action": "pdf.reorder",
+      "registered_without_roots": false,
+      "two_phase_confirmation": true,
+      "description": "Batch-reorders pages in each PDF (e.g. pages: 3,1,2) into an existing folder (local files, single-volume ZIP32 archive, or mixed sources). Requires two-step preview + confirm_token.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["output_directory", "options"],
+        "oneOf": [
+          {
+            "required": ["inputs"],
+            "not": {
+              "anyOf": [
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["max_entry_bytes"] },
+                { "required": ["max_depth"] },
+                { "required": ["filename_encoding"] },
+                { "required": ["password_alias"] }
+              ]
+            },
+            "allOf": [{ "not": { "required": ["sources"] } }]
+          },
+          {
+            "required": ["archive", "entries"],
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            },
+            "allOf": [{ "not": { "required": ["sources"] } }]
+          },
+          {
+            "required": ["sources"],
+            "properties": { "max_files": { "maximum": 16 } },
+            "not": {
+              "anyOf": [
+                { "required": ["inputs"] },
+                { "required": ["archive"] },
+                { "required": ["entries"] },
+                { "required": ["recursive"] },
+                { "required": ["extensions"] },
+                { "required": ["exclude_output_directories"] }
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "oneOf": [
+                { "type": "string", "minLength": 1 },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["output_ref"],
+                  "properties": {
+                    "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                  }
+                }
+              ]
+            }
+          },
+          "output_directory": { "type": "string", "minLength": 1 },
+          "recursive": { "type": "boolean", "default": false },
+          "max_files": { "type": "integer", "minimum": 1, "maximum": 64 },
+          "max_total_bytes": { "type": "integer", "minimum": 1, "maximum": 268435456 },
+          "exclude_output_directories": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 31,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "archive": { "type": "string", "minLength": 1 },
+          "entries": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "max_entry_bytes": { "type": "integer", "minimum": 1, "maximum": 33554432 },
+          "max_depth": { "type": "integer", "minimum": 1, "maximum": 32 },
+          "filename_encoding": {
+            "enum": ["auto", "utf8", "cp932", "gbk", "big5", "cp949"]
+          },
+          "password_alias": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "inputs"],
+                  "properties": {
+                    "kind": { "const": "files" },
+                    "inputs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": {
+                        "oneOf": [
+                          { "type": "string", "minLength": 1 },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["output_ref"],
+                            "properties": {
+                              "output_ref": { "type": "string", "pattern": "^sout-[0-9a-f]{64}$" }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    "recursive": { "type": "boolean", "default": false },
+                    "extensions": {
+                      "type": "array",
+                      "maxItems": 64,
+                      "items": { "type": "string", "minLength": 1 }
+                    },
+                    "exclude_output_directories": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 31,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["kind", "archive", "entries"],
+                  "properties": {
+                    "kind": { "const": "archive" },
+                    "archive": { "type": "string", "minLength": 1 },
+                    "entries": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 16,
+                      "items": { "type": "string", "minLength": 1 }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "options": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pages"],
+            "properties": {
+              "pages": { "type": "string", "minLength": 1, "maxLength": 4096 },
+              "max_output_bytes": { "type": "integer", "minimum": 1, "maximum": 134217728 },
+              "max_total_output_bytes": { "type": "integer", "minimum": 1, "maximum": 268435456 }
+            }
+          },
+          "confirm_token": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    {
+      "name": "karuzip_actions_describe",
+      "category": "server",
+      "cli_action": null,
+      "registered_without_roots": true,
+      "two_phase_confirmation": false,
+      "description": "Returns available Action definitions as the same JSON as karuzip-cli --json actions.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
+    {
+      "name": "karuzip_receipt_get",
+      "category": "server",
+      "cli_action": null,
+      "registered_without_roots": true,
+      "two_phase_confirmation": false,
+      "description": "Reads one persisted operation record (Receipt) by record_id.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_id"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "karuzip_task_cancel",
+      "category": "server",
+      "cli_action": null,
+      "registered_without_roots": true,
+      "two_phase_confirmation": false,
+      "description": "Cancels an in-flight tools/call out-of-band by its JSON-RPC request_id.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

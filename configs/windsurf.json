@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "karuzip": {
+      "command": "karuzip-mcp",
+      "args": [
+        "--locale",
+        "en",
+        "--allow-root",
+        "C:\\work\\archives"
+      ]
+    }
+  }
+}

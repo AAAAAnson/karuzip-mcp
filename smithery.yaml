@@ -1,0 +1,46 @@
+# Smithery local stdio configuration for Karuzip MCP Server (Windows)
+# Prerequisite: Install Karuzip 3.3.2+ from Microsoft Store (9N9KD93CM84T)
+# or the Windows NSIS installer so `karuzip-mcp` is available on PATH / AppExecutionAlias.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      allowRoots:
+        type: array
+        items:
+          type: string
+        description: "Local Windows directories explicitly granted for write/collection tools (--allow-root). Leave empty for the 6 read-only/control tools."
+      locale:
+        type: string
+        enum:
+          - en
+          - ja
+          - ko
+          - zh-CN
+          - zh-TW
+          - zh-HK
+        description: "Optional display locale for tool descriptions and human-readable status text (--locale)."
+    required: []
+  commandFunction: |-
+    (config) => {
+      const args = [];
+      if (config.locale) {
+        args.push("--locale", config.locale);
+      }
+      if (Array.isArray(config.allowRoots)) {
+        for (const root of config.allowRoots) {
+          if (typeof root === "string" && root.trim().length > 0) {
+            args.push("--allow-root", root);
+          }
+        }
+      }
+      return {
+        command: "karuzip-mcp",
+        args
+      };
+    }
+  exampleConfig:
+    allowRoots:
+      - "C:\\work\\archives"
+    locale: "en"

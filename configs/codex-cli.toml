@@ -1,0 +1,4 @@
+# Add to ~/.codex/config.toml (Windows: %USERPROFILE%\.codex\config.toml)
+[mcp_servers.karuzip]
+command = "karuzip-mcp"
+args = ["--locale", "en", "--allow-root", "C:\\work\\archives"]
