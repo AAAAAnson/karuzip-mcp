@@ -7,7 +7,8 @@
   "websiteUrl": "https://karuzip.com/",
   "repository": {
     "url": "https://github.com/AAAAAnson/karuzip-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1501849600"
   },
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
